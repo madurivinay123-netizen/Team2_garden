@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #333;
+        }
+
+    /* ===== Header / Navbar Adjustments ===== */
+header {
+    background: #2e7d32;
+    padding: 15px 40px;
+    color: #fff;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* For responsiveness */
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap; /* Wrap menu on small screens */
+    margin-top: 10px; /* Slight spacing for mobile */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #c8e6c9;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+}
+
+/* ===== Footer Adjustments ===== */
+footer {
+    background: #2e7d32; /* Match header color for consistency */
+    color: white;
+    text-align: center;
+    padding: 20px 40px;
+}
+
+.footer-bottom {
+    font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 10px;
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    footer {
+        padding: 20px;
+    }
+}
+        /* Sales Section */
+        .sales-section {
+            padding: 50px 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .sales-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .sales-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .sales-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .sales-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .sales-card p {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        /* Analytics */
+        .analytics {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .analytics h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        /* Footer */
+            footer {
+            background: green;
+            color:white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 200px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+
+<header>
+    <div class="nav-container">
+        <h1 class="logo">🌿 Garden Seller Dashboard</h1>
+
+        <nav>
+            <ul>
+                <li><a href="./sales.html">Sales</a></li>
+                <li><a href="./orders.html">Orders</a></li>
+                <li><a href="./product.html">Products</a></li>
+                <li><a href="./profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </d
+<!-- Sales Content -->
+<section class="sales-section">
+    <h2>Sales Overview 📊</h2>
+
+    <div class="sales-cards">
+        <div class="sales-card">
+            <h3>Total Sales</h3>
+            <p>₹ 1,25,000</p>
+        </div>
+
+        <div class="sales-card">
+            <h3>Last Month Sales</h3>
+            <p>₹ 35,000</p>
+        </div>
+
+        <div class="sales-card">
+            <h3>Current Month Sales</h3>
+            <p>₹ 18,500</p>
+        </div>
+
+        <div class="sales-card">
+            <h3>Pending Amount</h3>
+            <p>₹ 7,200</p>
+        </div>
+    </div>
+
+    <!-- Analytics Chart -->
+    <div class="analytics">
+        <h3>Sales Analytics</h3>
+        <canvas id="salesChart" height="120"></canvas>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-bottom">
+        © 2026 Seller Dashboard. All rights reserved.
+    </div>
+</footer>
+
+<!-- Chart Script -->
+<script>
+    const ctx = document.getElementById('salesChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Last Month', 'Current Month', 'Pending'],
+            datasets: [{
+                label: 'Sales Amount (₹)',
+                data: [35000, 18500, 7200],
+                backgroundColor: [
+                    '#66bb6a',
+                    '#2e7d32',
+                    '#ffa726'
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
